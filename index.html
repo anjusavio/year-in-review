@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anju's 2026: Built, Made &amp; Wandered</title>
+<meta name="claude:search" content="A scrolling landing-page year in review for 2026. It covers a support-desk app built with Claude, AI-made children's books and birthday designs, a handmade multi-tiered nativity diorama with a build-stage toggle and a Nazareth to Bethlehem route map, and places visited around California and Kerala. Styled as a night sky over layered paper-craft hills, like a Wrapped-style recap.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#eef0fa;--surf:#fff;--ink:#1b2140;--mute:#4d5478;--gold:#b97a00;--kraft:#a9793a;--moss:#4d6b3a;--line:#cfd3ea;--sky1:#dfe4fb;--sky2:#eef0fa;--hill1:#b9c2ec;--hill2:#8f9bd6;--hill3:#6573b8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121734;--surf:#1b2250;--ink:#f1f2fb;--mute:#aab0d6;--gold:#f2c14e;--kraft:#d3a165;--moss:#8fb178;--line:#2f3873;--sky1:#0d1230;--sky2:#121734;--hill1:#232c63;--hill2:#2f3a80;--hill3:#3b4896;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121734;--surf:#1b2250;--ink:#f1f2fb;--mute:#aab0d6;--gold:#f2c14e;--kraft:#d3a165;--moss:#8fb178;--line:#2f3873;--sky1:#0d1230;--sky2:#121734;--hill1:#232c63;--hill2:#2f3a80;--hill3:#3b4896;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:700}
+h2{font-size:clamp(1.8rem,5vw,2.8rem)}
+h3{font-size:1.3rem}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:960px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+.lead{color:var(--mute);max-width:60ch}
+.hero{background:linear-gradient(var(--sky1),var(--sky2));padding:5rem 0 0;position:relative;overflow:hidden}
+.hero p{max-width:46ch;color:var(--mute);font-size:1.2rem}
+.star{position:absolute;right:12%;top:14%;width:72px;height:72px;color:var(--gold);animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.55;transform:scale(.92)}}
+@media (prefers-reduced-motion:reduce){.star{animation:none}}
+.hills{display:block;width:100%;height:auto;margin-top:2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:2.5rem}
+.stat{border-left:4px solid var(--gold);padding-left:.9rem}
+.stat b{display:block;font:700 2rem Fraunces,serif}
+.stat span{color:var(--mute);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:1.5rem}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:1.4rem}
+.card.tall{border-top:6px solid var(--kraft)}
+.card.c2{border-top-color:var(--moss)}.card.c3{border-top-color:var(--gold)}
+.tag{display:inline-block;font-size:.85rem;color:var(--mute);margin-bottom:.4rem}
+.btn{display:inline-block;margin:.4rem .6rem 0 0;padding:.6rem 1.1rem;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+.alt-bg{background:var(--surf);border-block:1px solid var(--line)}
+.dio{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;align-items:start;margin-top:1.5rem}
+.stage{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0d1230}
+.stage svg{display:block;width:100%;height:auto}
+video{width:100%;margin-top:1rem;border-radius:8px;background:#000}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.8rem;margin-top:1.2rem}.gal:empty{display:none}
+.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}.gal figcaption{font-size:.9rem;color:var(--mute);padding-top:.3rem}
+.pc h3{margin-bottom:.3rem}.pc p{color:var(--mute);margin:.2rem 0 0}.pc.far{border-top:6px solid var(--gold)}
+.vid{margin-top:1rem;border:2px dashed var(--line);border-radius:8px;padding:1rem;color:var(--mute);font-size:.95rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.tabs button,.tog button{font:inherit;font-weight:700;padding:.5rem .9rem;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"],.tog button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1b2140}
+.tog{display:flex;gap:.5rem;margin-bottom:1rem}
+#layer{min-height:7.5rem}
+#layer h3{margin-bottom:.3rem}
+.map{margin-top:1.5rem}
+.map svg{width:100%;height:auto;display:block}
+.map text{font:600 15px Nunito,sans-serif;fill:var(--ink)}
+.stop{cursor:pointer}.stop:focus-visible circle{stroke:var(--gold);stroke-width:4}
+#stoptxt{min-height:3.2rem;color:var(--mute)}
+.places{list-style:none;padding:0;margin:1.5rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem}
+.places li{padding:.5rem 1rem;border-radius:999px;background:var(--surf);border:1px solid var(--line)}
+.places li.far{background:var(--gold);color:#1b2140;border-color:var(--gold);font-weight:700}
+footer{padding:3rem 0 4rem;color:var(--mute);text-align:center}
+
+/* ---- redesign ---- */
+:root{--bg:#fff7ec;--surf:#ffffff;--ink:#201c3b;--mute:#58547a;--gold:#b45309;--line:#e6dccb;--coral:#e4572e;--violet:#6d5be0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f2e;--surf:#181a47;--ink:#f4f3ff;--mute:#b4b7e0;--gold:#ffc857;--line:#2e3270;--coral:#ff7a6b;--violet:#8b7bff}}
+:root[data-theme="dark"]{--bg:#0e0f2e;--surf:#181a47;--ink:#f4f3ff;--mute:#b4b7e0;--gold:#ffc857;--line:#2e3270;--coral:#ff7a6b;--violet:#8b7bff}
+body{background:radial-gradient(900px 520px at 88% -4%,color-mix(in srgb,var(--violet) 30%,transparent),transparent),radial-gradient(700px 520px at -6% 38%,color-mix(in srgb,var(--coral) 20%,transparent),transparent),var(--bg)}
+h2 em,h1 em{font-style:italic;background:linear-gradient(90deg,var(--gold),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(2.1rem,6.5vw,4rem);letter-spacing:-.02em}
+.ch{display:inline-block;margin-bottom:.8rem;font:800 .8rem Nunito,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.alt-bg{background:color-mix(in srgb,var(--surf) 70%,transparent)}
+.hero2{padding:4.5rem 0 2.5rem;overflow:hidden}
+.hero2 h1{font-size:clamp(3rem,13vw,8rem);letter-spacing:-.03em;margin:0 0 .3em}
+.hero2 .sub{max-width:52ch;font-size:1.2rem;color:var(--mute)}
+.reel{margin-top:2.5rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:slide 70s linear infinite}
+.track img{width:270px;height:190px;object-fit:cover;border-radius:16px;display:block}
+@keyframes slide{to{transform:translateX(-50%)}}
+.cta{display:inline-flex;align-items:center;gap:.5rem;margin:.5rem .6rem 0 0;padding:.8rem 1.3rem;border-radius:14px;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.cta.p{background:linear-gradient(90deg,var(--gold),var(--coral));color:#1b1230}
+.cta.g{background:var(--surf);border:1px solid var(--line);color:var(--ink)}
+.cta.o{border:2px solid var(--gold);color:var(--ink)}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:2.2rem;align-items:center;margin-top:1.5rem}
+.wk h3{font-size:1.8rem}
+.chips span{display:inline-block;margin:.2rem .3rem .6rem 0;padding:.25rem .8rem;border-radius:999px;border:1px solid var(--line);font-size:.85rem;font-weight:700}
+.slider{position:relative}
+.strack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.strack::-webkit-scrollbar{display:none}
+.strack img{flex:0 0 100%;width:100%;aspect-ratio:16/10;object-fit:cover;scroll-snap-align:center;cursor:zoom-in}
+.strack.fit img{object-fit:contain;background:#0d1230}
+.sb{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(14,15,46,.75);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
+.sb.l{left:10px}.sb.r{right:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:2rem}
+.tile{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:0;padding:0;background:linear-gradient(135deg,var(--violet),var(--coral));cursor:pointer;color:#fff;text-align:left;font:inherit;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tiles.sq .tile{aspect-ratio:1}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.07)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(10,10,35,.9))}
+.tile .tx{position:absolute;left:0;right:0;bottom:0;padding:1.1rem;z-index:1}
+.tile .tg{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#ffd98a;font-weight:800}
+.tile h3{color:#fff;margin:.2rem 0;font-size:1.3rem}
+.tile p{margin:0 0 .5rem;font-size:.9rem;color:#e8e9ff;line-height:1.4}
+.tile .more{font-weight:800;font-size:.9rem;color:#fff;border-bottom:2px solid #ffc857}
+.tile .bd{position:absolute;top:12px;right:12px;z-index:1;background:rgba(10,10,35,.72);color:#fff;border-radius:999px;padding:.2rem .7rem;font-size:.8rem;font-weight:700}
+.tile.far{outline:3px solid #ffc857;outline-offset:-3px}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,6,24,.94);display:flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(92vw,1100px);text-align:center}
+.lb img{max-width:100%;max-height:80vh;border-radius:10px}
+.lb figcaption{color:#d6d8ff;padding-top:.7rem;font-size:.95rem}
+.lb button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:48px;height:48px;font-size:1.8rem;cursor:pointer;flex:none}
+.lb .x{position:absolute;top:14px;right:14px}
+@media (max-width:600px){.lb .nv{position:absolute;bottom:18px}.lb .p{left:18px}.lb .n{right:18px}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+#layer{min-height:9.5rem}.mute{color:var(--mute)}.tile .more{display:inline-block}
+.btnrow{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}.btnrow .cta{margin:0;white-space:nowrap}
+.map text.cap{font-size:13px;font-style:italic;font-weight:600;fill:var(--mute)}
+.pair{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:2rem;align-items:center;margin-top:2.5rem}.pair video{margin-top:0;max-height:78vh}.pair .map{margin-top:0}@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.w{max-width:1120px}
+.hero2 h1{font-size:clamp(2.8rem,8vw,6rem);line-height:1.05}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+.collage{position:relative;min-height:400px}
+.collage img{position:absolute;width:62%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:6px solid var(--surf);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.collage img:nth-child(1){top:0;left:0;rotate:-5deg}
+.collage img:nth-child(2){top:50px;right:0;rotate:4deg}
+.collage img:nth-child(3){bottom:0;left:18%;rotate:-2deg}
+.hero2 .stats{margin-top:2.5rem}
+@media (max-width:860px){.hgrid{grid-template-columns:1fr}.collage{display:none}}
+#trav{transition:transform 1.3s ease-in-out,opacity .9s}.king{cursor:pointer}.map text.k1{font-size:14px;font-weight:800}.map text.k2{font-size:12px;fill:var(--mute)}@media (prefers-reduced-motion:reduce){#trav{transition:none}}
+#stoptxt{min-height:9rem}#stoptxt strong{display:block;font:700 1.2rem Fraunces,serif;color:var(--ink);margin-bottom:.2rem}#stoptxt div{margin-top:.3rem}
+.pgal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem}.pgal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:6px solid var(--surf);box-shadow:0 12px 30px rgba(0,0,0,.25);cursor:zoom-in;transition:transform .3s}.pgal img:hover{transform:scale(1.03) rotate(-.6deg)}
+
+/* tiles v2: picture on top, text below */
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.tiles{grid-template-columns:1fr}}
+.tile,.tiles.sq .tile{display:flex;flex-direction:column;aspect-ratio:auto;background:var(--surf);border:1px solid var(--line)}
+.tile::after{display:none}
+.tile img{position:static;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
+#st .tile img{object-position:top}
+.tiles.sq .tile img{aspect-ratio:1}
+.tile .tx{position:static;flex:1;padding:1rem 1.1rem 1.2rem;color:var(--ink)}
+.tile .tg{color:var(--gold)}
+.tile h3{color:var(--ink)}
+.tile p{color:var(--mute)}
+.tile .more{color:var(--ink);border-bottom:2px solid var(--gold)}
+.tile.far{outline:3px solid var(--gold);outline-offset:-3px}
+.pairh{margin:3rem 0 0;font-size:clamp(1.4rem,3.5vw,2rem)}
+.pair{align-items:start;margin-top:1.2rem}
+#stoptxt{min-height:8.5rem;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:.6rem 0 0}
+.map .mute{margin:.7rem 0 0}
+.strack.fit{align-items:center;background:var(--surf);border:1px solid var(--line)}
+.strack.fit img{aspect-ratio:auto;height:auto;max-height:440px;object-fit:contain;background:transparent}
+.tile .bd{display:none}
+footer h2{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero2">
+  <div class="w">
+    <div class="hgrid">
+      <div class="htxt">
+        <p class="ch">Anju &middot; Year in Review &middot; 2026</p>
+        <h1>Built, made<br><em>and wandered.</em></h1>
+        <p class="sub">A year of learning to build with AI, raising two bright little girls, painting in the quiet hours and gluing a whole nativity together, one memory at a time. Scroll on, or tap any photo to flip through it all.</p>
+        <a class="cta p" href="#work">Start the story &darr;</a>
+      </div>
+      <div class="collage" id="collage" aria-hidden="true"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1</b><span>AI-powered app shipped</span></div>
+      <div class="stat"><b>2</b><span>storybooks made</span></div>
+      <div class="stat"><b>2</b><span>birthday worlds</span></div>
+      <div class="stat"><b id="pc">80+</b><span>photos in this story</span></div>
+    </div>
+  </div>
+  <div class="reel" aria-hidden="true"><div class="track" id="reel"></div></div>
+</header>
+
+<main>
+<section id="work"><div class="w">
+  <span class="ch rv">Chapter 01 &middot; At work</span>
+  <h2 class="rv">Code with a <em>heartbeat</em></h2>
+  <p class="lead rv">The support desk I built so no customer message ever gets lost in an email thread.</p>
+  <div class="wk">
+    <div class="rv">
+      <h3>SupportDesk Pro</h3>
+      <p>A multi-tenant customer support platform built with .NET 9 and React TypeScript, running on Microsoft Azure. Every company gets its own private workspace, where tickets are tracked, SLA deadlines are enforced automatically and every agent stays accountable. Email notifications, file attachments and a live analytics dashboard come built in.</p>
+      <p>On top sits a practical AI layer powered by Claude. It suggests a category and priority as customers type, drafts replies for agents, finds similar resolved tickets along with the steps that fixed them, and flags a frustrated customer before the agent writes a single word.</p>
+      <div class="chips"><span>.NET 9</span><span>React + TypeScript</span><span>Azure</span><span>Claude API</span><span>Clean Architecture</span><span>CQRS</span></div>
+      
+    </div>
+    <div id="wkslide"></div>
+  </div>
+  <div class="btnrow rv"><a class="cta p" href="https://github.com/anjusavio/SupportDeskPro" target="_blank" rel="noopener">Peek under the hood on GitHub &#8599;</a>
+        <a class="cta o" href="https://github.com/anjusavio/SupportDeskPro/blob/master/TEST_EVIDENCE.md" target="_blank" rel="noopener">See it in action: test screenshots &#8599;</a></div>
+  <div class="stats rv">
+    <div class="stat"><b>4</b><span>roles: customer, agent, admin, super admin</span></div>
+    <div class="stat"><b>4</b><span>Claude helpers: categorize, draft, find similar, read sentiment</span></div>
+    <div class="stat"><b>SLA</b><span>live countdown timers on every ticket</span></div>
+    <div class="stat"><b>100%</b><span>of each company's data kept separate</span></div>
+  </div>
+</div></section>
+
+<section id="home" class="alt-bg"><div class="w">
+  <span class="ch rv">Chapter 02 &middot; At home</span>
+  <h2 class="rv">Once upon a bedtime&hellip; <em>and a party</em></h2>
+  <p class="lead rv">Theme parties for both my girls, with all their friends: games planned to keep every little guest busy, decorations I designed on my own, a surprise gift of storybooks starring them, and a long birthday letter full of their cutest memories and the moments that melted my heart.</p>
+  <div class="tiles" id="st"></div>
+</div></section>
+
+<section id="nativity">
+  <div class="w">
+    <span class="ch">Chapter 03 &middot; December</span>
+    <h2>Cardboard, clay &amp; a little <em>starlight</em></h2>
+    <p class="lead">A multi-tiered nativity built from cardboard, thermocol, paper, clay, stones and a lot of patience. Tap a material to see what it became, then watch the walkthrough and follow the journey from Nazareth to Bethlehem.</p>
+    <div class="dio">
+      <div>
+        <h3>From a pile of recycling to Bethlehem</h3>
+        <p class="mute">Follow the journey from Nazareth to Bethlehem, stop by stop. Every place has its own little house, built the way homes looked in Jesus' time: flat roofs, thick walls of stone and clay, and small low doorways.</p>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div id="layer" aria-live="polite"></div>
+      </div>
+      <div id="natslide"></div>
+    </div>
+    <h3 class="pairh">Watch the walkthrough, then walk the road from Nazareth to Bethlehem</h3>
+    <div class="pair">
+      <div class="vwrap">
+        <video id="vid" controls playsinline preload="metadata" poster="photos/nativity/nativity-001.jpg"><source src="videos/nativity-walkthrough.mp4" type="video/mp4"></video>
+        <p class="vid" id="vidnote" hidden>Walkthrough video coming soon.</p>
+      </div>
+      <div class="map">
+      
+      <svg viewBox="0 0 640 392" role="group" aria-label="Route map with six stops">
+        <path id="route" d="M50 40 Q100 90 150 85 T250 95 T350 130 T450 150 T590 180" fill="none" stroke="var(--kraft)" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
+        <g id="trav" style="transform:translate(14px,112px)"><g role="img" aria-label="Joseph leading a donkey carrying Mary, who is expecting">
+          <ellipse cx="46" cy="30" rx="20" ry="11" fill="#9a8f84"/>
+          <path d="M64 24 L74 14 L80 18 L72 32Z" fill="#9a8f84"/><path d="M72 14 L74 7 L77 13Z" fill="#7d7268"/>
+          <path d="M27 26 Q21 30 23 38" stroke="#7d7268" stroke-width="2" fill="none"/>
+          <g fill="#7d7268"><rect x="32" y="38" width="3.5" height="14"/><rect x="38" y="38" width="3.5" height="14"/><rect x="54" y="38" width="3.5" height="14"/><rect x="60" y="38" width="3.5" height="14"/></g>
+          <path d="M40 10 Q46 6 52 10 L55 28 H38Z" fill="#2f5fa8"/><ellipse cx="52" cy="21" rx="5.5" ry="6" fill="#3b6fc4"/>
+          <circle cx="46" cy="6" r="4.5" fill="#e0a370"/><path d="M41 7 Q41 -2 46 -2 Q51 -2 51 7 Q49 1 46 1 Q43 1 41 7Z" fill="#3b6fc4"/>
+          <path d="M74 22 Q86 28 93 27" stroke="#5a3a1c" stroke-width="1.5" fill="none"/>
+          <circle cx="97" cy="14" r="4.5" fill="#e0a370"/><path d="M92.5 13 Q97 6 101.5 13Z" fill="#4a2f1a"/>
+          <path d="M97 19 L90 50 H104Z" fill="#7a4b2a"/><line x1="106" y1="10" x2="106" y2="52" stroke="#5a3a1c" stroke-width="2"/>
+        </g>
+        <text class="cap" id="tcap" x="0" y="72">Joseph, Mary &amp; the donkey set out</text></g>
+        <g transform="translate(486,190)" role="img" aria-label="Joseph, Mary and baby Jesus in the manger">
+          <path d="M42 -6 l2 5 5 .5 -4 3.5 1.5 5 -4.5 -3 -4.5 3 1.5 -5 -4 -3.5 5 -.5z" fill="#f2c14e"/>
+          <circle cx="16" cy="17" r="4.5" fill="#e0a370"/><path d="M11 18 Q11 9 16 9 Q21 9 21 18 Q19 12 16 12 Q13 12 11 18Z" fill="#3b6fc4"/>
+          <path d="M7 46 Q9 26 16 23 Q23 26 26 46Z" fill="#2f5fa8"/>
+          <path d="M30 46 L33 38 H51 L54 46Z" fill="#8b5e2b"/><ellipse cx="42" cy="38" rx="10" ry="3" fill="#d8b25a"/>
+          <ellipse cx="42" cy="35.5" rx="6" ry="3.2" fill="#fff3dc"/><circle cx="38.5" cy="35" r="2.6" fill="#e0a370"/><circle cx="38.5" cy="35" r="4.6" fill="none" stroke="#f2c14e" stroke-width="1.2"/>
+          <circle cx="68" cy="17" r="4.5" fill="#e0a370"/><path d="M63.5 16 Q68 9 72.5 16Z" fill="#4a2f1a"/>
+          <path d="M68 22 L61 46 H75Z" fill="#7a4b2a"/><line x1="78" y1="14" x2="78" y2="48" stroke="#5a3a1c" stroke-width="2"/>
+        </g>
+        <text class="cap" x="624" y="254" text-anchor="end">Joseph, Mary &amp; baby Jesus</text>
+        <defs>
+          <g id="horse"><path d="M10 34Q8 22 18 22H46Q56 22 56 32Q56 44 44 44H18Q10 44 10 34Z" fill="currentColor"/><path d="M48 26L58 8L68 13L60 32Z" fill="currentColor"/><ellipse cx="68" cy="16" rx="8" ry="4.5" transform="rotate(25 68 16)" fill="currentColor"/><path d="M58 8L60 3L63 9Z" fill="currentColor"/><path d="M56 9Q50 16 52 26" stroke="#2b1f18" stroke-width="3" fill="none"/><path d="M10 28Q2 32 4 46" stroke="#2b1f18" stroke-width="3" fill="none"/><g fill="currentColor" stroke="#2b1f18" stroke-width=".6"><rect x="14" y="42" width="4" height="15"/><rect x="21" y="42" width="4" height="15"/><rect x="40" y="42" width="4" height="15"/><rect x="47" y="42" width="4" height="15"/></g></g>
+          <g id="rider"><rect x="26" y="20" width="16" height="6" rx="2" fill="currentColor"/><path d="M28 8Q34 4 40 8L43 26H25Z" fill="currentColor"/><circle cx="34" cy="3" r="4.5" fill="#e0a370"/><path d="M29.5 0L30.5-6L34-2L37.5-6L38.5 0Z" fill="#f2c14e"/></g>
+        </defs>
+        <text class="cap" x="14" y="266">The three kings follow the star from the East</text>
+        <path d="M10 345H570" stroke="#c9a24a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <polygon transform="translate(574,282) scale(2.4)" points="12,1 15,9 23,9 17,14 19,22 12,17 6,22 8,14 1,9 9,9" fill="#f2c14e"/>
+        <g class="king" tabindex="0" role="button" aria-label="Melchior from Persia" transform="translate(20,288)"><use href="#horse" style="color:#d3c7ae"/><use href="#rider" style="color:#7a3fa0"/><text class="k1" x="38" y="76" text-anchor="middle">Persia</text><text class="k2" x="38" y="92" text-anchor="middle">Melchior</text></g>
+        <g class="king" tabindex="0" role="button" aria-label="Caspar from India" transform="translate(215,288)"><use href="#horse" style="color:#8a5a2b"/><use href="#rider" style="color:#b3342f"/><text class="k1" x="38" y="76" text-anchor="middle">India</text><text class="k2" x="38" y="92" text-anchor="middle">Caspar</text></g>
+        <g class="king" tabindex="0" role="button" aria-label="Balthazar from Arabia" transform="translate(410,288)"><use href="#horse" style="color:#3a2f2a"/><use href="#rider" style="color:#2e7d5b"/><text class="k1" x="38" y="76" text-anchor="middle">Arabia</text><text class="k2" x="38" y="92" text-anchor="middle">Balthazar</text></g>
+        <g id="stops"></g>
+      </svg>
+      <p id="stoptxt" aria-live="polite">Tap any dot on the map to see what happened at that stop.</p>
+      <p class="mute" style="font-size:.85rem;font-style:italic">The kings' names and countries come from Christian tradition. The Gospel only says wise men came from the east.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="places"><div class="w">
+  <span class="ch rv">Chapter 04 &middot; Blessed &amp; busy</span>
+  <h2 class="rv">Little hands, big adventures, <em>one blessed year</em></h2>
+  <p class="lead rv">Chasing fun with my girls, enjoying every sunny day, painting and cooking in between, and counting a blessed life one memory at a time.</p>
+  <div class="tiles sq" id="pg"></div>
+</div></section>
+<section id="paint" class="alt-bg"><div class="w">
+  <span class="ch rv">Chapter 05 &middot; Quiet hours</span>
+  <h2 class="rv">Brushes, colour &amp; <em>a quiet hour</em></h2>
+  <p class="lead rv">Painting is where I slow down: colour, patience and one brushstroke at a time. Tap any painting to see it full size.</p>
+  <div class="pgal" id="pgal"></div>
+</div></section>
+
+</main>
+
+<footer><div class="w"><h2>Here's to <em>2027.</em></h2><p>Made with Claude. Thanks for scrolling through my year.</p></div></footer>
+
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lbx" aria-label="Close">&times;</button><button class="nv p" aria-label="Previous photo">&lsaquo;</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button class="nv n" aria-label="Next photo">&rsaquo;</button></div>
+<script src="photos.js"></script>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var L=[
+["Cardboard","Cardboard: the skeleton","Boxes cut, folded and stacked into rising tiers. Every house in every city is cardboard, painted by hand. The Bethlehem hill is an egg carton topped with a painted kitchen scrubber. There is a cardboard ladder too, and a drinking trough made of cardboard, with glue-gun water painted blue."],
+["Thermocol","Thermocol: cave and manger","Light and easy to carve, thermocol became the cave and the manger where the story ends."],
+["Paper","Paper: the hills","Paper layered with glue, left to dry, then painted. That is how the rolling hills got their shape."],
+["Air-dry clay","Air-dry clay: the road","The entire road was shaped from air-dry clay, one long path winding through the scene. It hardened without an oven."],
+["Moss","Moss: trees and riverbanks","Moss and thin wooden sticks became the trees, with soft greenery lining the riverside."],
+["Stones","Stones & the Judean desert","Multi-coloured stones are tucked in all over the scene. The Judean desert is a kitchen scrubber, painted and mixed with glue and a little water for a rough, sandy crust."],
+["Ice-cream sticks","Ice-cream sticks: the bridge","The bridge where the journey crosses the river is built from ice-cream sticks."],
+["Acrylic","Acrylic paint: the colour","Earthy browns, sandy yellows and river blues brought the houses, hills and water to life."],
+["Jute thread","Jute thread: the straw swap","Instead of straw for the manger and the roofs, jute thread was teased apart into golden strands. Tidy, soft and warm."]];
+var tabs=document.getElementById('tabs'),layer=document.getElementById('layer');
+function pick(i){[].forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===i)});layer.innerHTML='<h3></h3><p></p>';layer.firstChild.textContent=L[i][1];layer.lastChild.textContent=L[i][2]}
+L.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=x[0];b.onclick=function(){pick(i)};tabs.appendChild(b)});
+pick(0);
+
+var S=[[50,40,"Nazareth",["Mary and Joseph lived in Nazareth, a small village in Galilee.","The Roman emperor Caesar Augustus ordered a census, so every family had to register in its ancestral hometown.","Joseph belonged to King David's family, so he set out for Bethlehem with Mary, who was expecting a baby."]],
+[150,85,"Jericho",["Jericho is one of the oldest cities in the world, in the warm Jordan valley.","Travellers from Galilee often chose this valley road to avoid walking through Samaria.","From here the road turns west and begins its long climb toward Jerusalem."]],
+[250,95,"Jordan River",["The Jordan is the most famous river in the Bible.","Long before, Joshua led the people of Israel across it into the Promised Land.","Years later, Jesus would be baptised in this same river."]],
+[350,130,"Judean Hills",["The road climbs about 1,000 metres, from the Jordan valley up into rocky hill country.","It was steep, dry and lonely, and known for robbers.","For Mary, expecting her baby, the climb must have been very tiring."]],
+[450,150,"Jerusalem",["The holy city, home of the great Temple of the Jewish people.","It was crowded with travellers, with no place vacant for them, so they kept going.","King Herod ruled from here, and he would later fear the newborn king. Bethlehem is only about 9 km away."]],
+[590,180,"Bethlehem",["Bethlehem is called the City of David, the hometown of Joseph's family.","The prophet Micah had said a ruler of Israel would come from this little town.","Jesus was born in a stable and laid in a manger. The three kings later followed the star here."]]];
+var g=document.getElementById('stops'),ns='http://www.w3.org/2000/svg',t=document.getElementById('stoptxt');
+var T=[[14,112],[100,118],[200,128],[290,160],[380,170],[400,175]],TC=["Joseph, Mary & the donkey set out","Joseph & Mary reach Jericho","Joseph & Mary cross the Jordan","Joseph & Mary climb the hills","Joseph & Mary reach Jerusalem","Joseph & Mary have arrived"],tr=document.getElementById('trav'),tcap=document.getElementById('tcap');
+function showStop(i){t.textContent='';var h=document.createElement('strong');h.textContent=S[i][2];t.appendChild(h);S[i][3].forEach(function(l){var d=document.createElement('div');d.textContent=l;t.appendChild(d)});tr.style.transform='translate('+T[i][0]+'px,'+T[i][1]+'px)';tr.style.opacity=i==5?0:1;tcap.textContent=TC[i]}
+S.forEach(function(s,i){var a=document.createElementNS(ns,'g');a.setAttribute('class','stop');a.setAttribute('tabindex','0');a.setAttribute('role','button');a.setAttribute('aria-label',s[2]);
+a.innerHTML='<circle cx="'+s[0]+'" cy="'+s[1]+'" r="12" fill="'+(i==5?'#f2c14e':'var(--moss)')+'" stroke="var(--bg)" stroke-width="3"/><text x="'+s[0]+'" y="'+(s[1]-20)+'" text-anchor="middle">'+s[2]+'</text>';
+a.onclick=function(){showStop(i)};a.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showStop(i)}};g.appendChild(a)});
+var K=[["Melchior","Persia","gold","a gift fit for a king"],["Caspar","India","frankincense","a sweet incense used in worship"],["Balthazar","Arabia","myrrh","a rare and costly perfume"]];
+document.querySelectorAll('.king').forEach(function(q,i){function f(){t.textContent=K[i][0]+', travelling from '+K[i][1]+' by tradition, brings '+K[i][2]+': '+K[i][3]+'.'}q.onclick=f;q.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+function enc(p){return p.split('/').map(encodeURIComponent).join('/')}
+var lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc'),LS=[],ix=0,ttl='',lastF=null,sx=0;
+function show(){li.src=LS[ix];lc.textContent=ttl+'  \u00b7  '+(ix+1)+' / '+LS.length}
+function openLb(l,i,t){LS=l;ix=i;ttl=t;lastF=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show();document.getElementById('lbx').focus()}
+function closeLb(){lb.hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()}
+function step(d){ix=(ix+d+LS.length)%LS.length;show()}
+document.getElementById('lbx').onclick=closeLb;lb.querySelector('.p').onclick=function(){step(-1)};lb.querySelector('.n').onclick=function(){step(1)};
+lb.onclick=function(e){if(e.target===lb)closeLb()};
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1)});
+function tile(srcs,o){if(!srcs.length)return null;var b=document.createElement('button');b.type='button';b.className='tile rv'+(o.far?' far':'');
+ var i=new Image();i.alt='';i.loading='lazy';i.src=srcs[0];i.onerror=function(){i.remove()};b.appendChild(i);
+ var bd=document.createElement('span');bd.className='bd';bd.textContent='\u25a6 '+srcs.length;b.appendChild(bd);
+ var t=document.createElement('div');t.className='tx';t.innerHTML='<div class="tg"></div><h3></h3><p></p><span class="more"></span>';
+ t.children[0].textContent=o.tag||'';t.children[1].textContent=o.title;t.children[2].textContent=o.line||'';t.children[3].textContent='See all '+srcs.length+' photos \u2192';
+ b.appendChild(t);b.setAttribute('aria-label',o.title+': see all '+srcs.length+' photos');b.onclick=function(){openLb(srcs,0,o.title)};return b}
+function slider(el,srcs,t,fit){if(!el)return;if(!srcs.length){el.hidden=true;return}el.className='slider rv';
+ var tr=document.createElement('div');tr.className='strack'+(fit?' fit':'');tr.tabIndex=0;
+ srcs.forEach(function(s,i){var im=new Image();im.loading='lazy';im.alt=t+' photo '+(i+1);im.src=s;im.onclick=function(){openLb(srcs,i,t)};tr.appendChild(im)});
+ el.appendChild(tr);
+ ['l','r'].forEach(function(d){var b=document.createElement('button');b.type='button';b.className='sb '+d;b.textContent=d=='l'?'\u2039':'\u203a';b.setAttribute('aria-label',d=='l'?'Previous photo':'Next photo');b.onclick=function(){tr.scrollBy({left:(d=='l'?-1:1)*tr.clientWidth,behavior:'smooth'})};el.appendChild(b)})}
+var ST=[[/when andrea/,"When Andrea Grows Up","Storybook \u00b7 age 7","Teacher, sportsperson, firefighter, lawyer: she tries every dream on for size."],
+ [/little lost star/,"Adriana and the Little Lost Star","Bedtime tale \u00b7 age 3","One wandering star, one brave little girl, and a long way home."],
+ [/five uniforms|logo cover/,"Five Uniforms","Written by my father-in-law","I designed the cover pages and every inside illustration with AI."],
+ [/competition/,"Designs I entered","Design contests","A jubilee magazine cover for the Syro-Malabar Diocese of Chicago, and a logo for Kerala's Priyadarshini KSRTC bus."],
+ [/birthdays\/adriana/,"Adriana turns 3","The Elsa party","Frozen-blue magic, a backdrop made for a three-year-old queen."],
+ [/birthdays\/andrea/,"Andrea turns 7","The Flamingo party","Pink, tropical and impossible to miss."]];
+var PL=[[/fairyland/,"Children's Fairyland","Oakland","Storybook sets and little hands everywhere."],[/lego/,"Legoland","Great Mall, Milpitas","Tiny cities built brick by brick."],[/gilroy/,"Gilroy Gardens","Gilroy","Rides tucked between the trees."],[/fioli|filoli/,"Filoli House & Garden","Woodside","A historic house and a garden worth the drive."],[/rose ?garden/,"Municipal Rose Garden","San Jose","Rows of roses in the middle of the city."],[/vegas/,"Las Vegas","Nevada","Lights that never switch off."],[/beach|santa/,"Beach Vibes","Santa Monica","Sand, sea and golden hour."],[/spina/,"Spina Farms","Morgan Hill","Pumpkin patch season."],[/hallow/,"Halloween 2026","At home","Costumes, candy and chaos."],[/onam/,"Onam 2026","Festival time","Flowers, a feast and family."],[/rosicrucian|egypt/,"Rosicrucian Egyptian Museum","San Jose","Mummies, myths and ancient Egypt."],[/kerala|flood|kochi|cochin/,"Kerala","Kochi, via Singapore","When I visited Kerala this year, I went through the flood, and our house was flooded too.",1]];
+(window.PHOTOS?Promise.resolve(window.PHOTOS):fetch('photos.json').then(function(r){return r.json()}).catch(function(){return {}})).then(function(M){
+ var keys=Object.keys(M),all=[];
+ function pick(re,pl){var o=[];keys.forEach(function(k){var l=k.toLowerCase(),t=pl?(l.indexOf('places/')===0?l.split('/').pop():'~'):l;if(re.test(t))M[k].forEach(function(f){o.push('photos/'+enc(k)+'/'+enc(f))})});return o}
+ keys.forEach(function(k){M[k].forEach(function(f){all.push('photos/'+enc(k)+'/'+enc(f))})});
+ if(all.length)document.getElementById('pc').textContent=all.length;
+ var rs=all.slice().sort(function(){return Math.random()-.5}).slice(0,16),rl=document.getElementById('reel');
+ rs.concat(rs).forEach(function(s){var im=new Image();im.alt='';im.src=s;im.loading='lazy';im.onerror=function(){im.remove()};rl.appendChild(im)});
+ var cl=document.getElementById('collage');[pick(/^nativity/)[0],pick(/^books/)[0],pick(/beach|santa/,1)[0]||rs[0]].forEach(function(src){if(!src)return;var im=new Image();im.alt='';im.src=src;im.onerror=function(){im.remove()};cl.appendChild(im)});
+ slider(document.getElementById('wkslide'),pick(/^works?(\/|$)/),'SupportDesk Pro',true);
+ var nat=pick(/^nativity/);slider(document.getElementById('natslide'),nat,'Nativity');
+ if(nat[0])document.getElementById('vid').poster=nat[0];
+ if(window.VIDEOS&&window.VIDEOS.length){var vs=document.querySelector('#vid source');vs.removeAttribute('type');vs.src='videos/'+encodeURIComponent(window.VIDEOS[0]);document.getElementById('vid').load()}
+ var st=document.getElementById('st');ST.forEach(function(p){var t=tile(pick(p[0]),{title:p[1],tag:p[2],line:p[3]});if(t)st.appendChild(t)});
+ var pg=document.getElementById('pg');PL.forEach(function(p){var t=tile(pick(p[0],1),{title:p[1],tag:p[2],line:p[3],far:p[4]});if(t)pg.appendChild(t)});
+ [[/food/,"My Food","From my kitchen","Cooked with love, eaten in minutes."]].forEach(function(p){var t=tile(pick(p[0],0),{title:p[1],tag:p[2],line:p[3]});if(t)pg.appendChild(t)});
+ var pa=pick(/paint/),pgd=document.getElementById('pgal');if(!pa.length)document.getElementById('paint').hidden=true;else pa.forEach(function(src,i){var im=new Image();im.loading='lazy';im.alt='Painting '+(i+1);im.src=src;im.className='rv';im.onclick=function(){openLb(pa,i,'My Paintings')};pgd.appendChild(im)});
+ var rv=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}else rv.forEach(function(e){e.classList.add('in')});
+ setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},4000);
+});
+var v=document.getElementById('vid');v.querySelector('source').onerror=function(){v.hidden=true;document.getElementById('vidnote').hidden=false};
+})();
+</script>
+</body>
+</html>
