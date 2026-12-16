@@ -161,6 +161,70 @@ h2{font-size:clamp(2.1rem,6.5vw,4rem);letter-spacing:-.02em}
 .strack.fit img{aspect-ratio:auto;height:auto;max-height:440px;object-fit:contain;background:transparent}
 .tile .bd{display:none}
 footer h2{color:var(--ink)}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem;margin-top:1.8rem}
+@media (max-width:900px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:540px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mo{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem}
+.mo b{display:block;font:700 1.15rem Fraunces,serif;color:var(--gold);margin-bottom:.3rem}
+.mo a{display:block;margin-top:.3rem;padding-left:.6rem;border-left:3px solid var(--line);font-size:.9rem;line-height:1.35;color:var(--ink);text-decoration:none}
+.mo a.on{border-left-color:var(--gold);font-weight:700}
+.mo a:hover{border-left-color:var(--coral)}
+#glance{padding:3rem 0}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,200,87,.95)}100%{box-shadow:0 0 0 26px rgba(255,200,87,0)}}
+.tile.pulse{animation:pulse 1.2s ease-out 2;outline:4px solid var(--gold);outline-offset:3px}
+
+/* glance v2: timeline */
+:root{--teal:#1f8a7d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--teal:#5eead4}}
+:root[data-theme="dark"]{--teal:#5eead4}
+h1 em,h2 em{display:inline-block;padding:0 .16em .08em 0;margin-right:-.16em}
+.legend{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.2rem;font-size:.85rem;font-weight:700;color:var(--mute)}
+.legend span::before,.mo a::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.5rem;background:var(--c,var(--gold))}
+.legend .t,.mo a.t{--c:var(--teal)}.legend .f,.mo a.f{--c:var(--coral)}.legend .k{--c:var(--gold)}.legend .c,.mo a.c{--c:var(--violet)}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:1.6rem;margin-top:2rem}
+.tl .bar{grid-column:2 / span 3;grid-row:1;display:flex;align-items:center;height:38px;padding:0 1.1rem;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--coral));color:#1b1230;font-weight:800;font-size:.9rem;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.tl .mo{position:relative;background:none;border:0;border-radius:0;padding:1.5rem .8rem 0 0}
+.tl .mo:nth-child(n+2):nth-child(-n+7){grid-row:2}
+.tl .mo:nth-child(n+8){grid-row:3}
+.tl .mo::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--bg);z-index:1}
+.tl .mo::after{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--line)}
+.tl .mo b{font:800 .8rem Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.tl .mo a{display:flex;align-items:flex-start;margin:.35rem 0 0;padding:0;border:0;font-size:.92rem;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none}
+.tl .mo a::before{margin-top:.38rem;flex:none}
+.tl .mo a:hover{color:var(--gold)}
+@media (max-width:760px){.tl{grid-template-columns:1fr;row-gap:1.1rem;padding-left:1.4rem;border-left:2px solid var(--line)}
+ .tl .bar{grid-column:1!important;grid-row:auto!important;height:auto;padding:.6rem 1rem;border-radius:14px}
+ .tl .mo{grid-row:auto!important;grid-column:1!important;padding:0 0 0 .2rem}
+ .tl .mo::before{left:-2.05rem;top:.2rem;width:12px;height:12px}.tl .mo::after{display:none}}
+
+/* glance v3: month cards with photo */
+.mg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.9rem;margin-top:1.8rem}
+@media (max-width:900px){.mg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:540px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mc{display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;--acc:var(--teal);transition:transform .25s,box-shadow .25s}
+.mc::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--acc);z-index:2}
+.mc.a-k{--acc:var(--gold)}.mc.a-f{--acc:var(--coral)}.mc.a-c{--acc:var(--violet)}
+.mc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.mc .th{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.mc .bd2{padding:.8rem .9rem 1rem;flex:1}
+.mc b{display:flex;align-items:baseline;justify-content:space-between;font:700 1.2rem Fraunces,serif;color:var(--ink);margin-bottom:.3rem}
+.mc b small{font:800 .72rem Nunito,sans-serif;letter-spacing:.14em;color:var(--mute)}
+.mc a{display:flex;align-items:flex-start;margin-top:.35rem;font-size:.9rem;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none}
+.mc a::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;margin:.38rem .5rem 0 0;background:var(--c,var(--teal))}
+.mc a.f{--c:var(--coral)}.mc a.k{--c:var(--gold);font-weight:800}.mc a.c{--c:var(--violet)}
+.mc a:hover{color:var(--gold)}
+.yr{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-top:1.5rem;padding:1.3rem 1.4rem 1rem;border-radius:18px;background:linear-gradient(110deg,var(--surf),color-mix(in srgb,var(--violet) 12%,var(--surf)));border:1px solid var(--line);text-decoration:none;color:var(--ink);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.yr[hidden]{display:none}
+.yr::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--coral),var(--violet))}
+.yr:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.yr-th{display:flex;padding-left:18px}
+.yr-th img{width:68px;height:68px;object-fit:cover;border-radius:12px;border:3px solid var(--surf);margin-left:-18px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.yr-th img:nth-child(odd){rotate:-5deg}.yr-th img:nth-child(even){rotate:4deg}
+.yr-tx{flex:1;min-width:230px;display:flex;flex-direction:column;gap:.15rem}
+.yr-tx small{font:800 .72rem Nunito,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.yr-tx strong{font:700 1.3rem Fraunces,serif}
+.yr-tx em{color:var(--mute)}
+.yr-go{font-weight:800;border-bottom:2px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -186,8 +250,29 @@ footer h2{color:var(--ink)}
 </header>
 
 <main>
+<section id="glance"><div class="w">
+  <span class="ch rv">2026 at a glance</span>
+  <h2 class="rv">Twelve months, <em>one story</em></h2>
+  <p class="lead rv">Follow the year from January to December, or tap any highlight to jump to it.</p>
+  <div class="legend rv"><span class="t">Trips &amp; places</span><span class="f">Family</span><span class="k">Work</span><span class="c">Craft</span></div>
+  <div class="mg rv">
+    <div class="mc a-t"><div class="bd2"><b>Jan <small>01</small></b><a class="t" href="#tile-las-vegas" data-s="places">Las Vegas</a></div></div>
+    <div class="mc a-k"><div class="bd2"><b>Feb <small>02</small></b><a class="k" href="#work">SupportDesk Pro</a><a class="t" href="#tile-legoland" data-s="places">Legoland</a></div></div>
+    <div class="mc a-k"><div class="bd2"><b>Mar <small>03</small></b><a class="k" href="#work">SupportDesk Pro</a><a class="t" href="#tile-gilroy-gardens" data-s="places">Gilroy Gardens</a></div></div>
+    <div class="mc a-k"><div class="bd2"><b>Apr <small>04</small></b><a class="k" href="#work">SupportDesk Pro</a><a class="t" href="#tile-filoli-house-garden" data-s="places">Filoli House &amp; Garden</a></div></div>
+    <div class="mc a-t"><div class="bd2"><b>May <small>05</small></b><a class="t" href="#tile-beach-vibes" data-s="places">Beach vibes</a></div></div>
+    <div class="mc a-t"><div class="bd2"><b>Jun <small>06</small></b><a class="t" href="#tile-rosicrucian-egyptian-museum" data-s="places">Egyptian Museum</a></div></div>
+    <div class="mc a-t"><div class="bd2"><b>Jul <small>07</small></b><a class="t" href="#tile-kerala" data-s="places">Kerala trip</a></div></div>
+    <div class="mc a-t"><div class="bd2"><b>Aug <small>08</small></b><a class="t" href="#tile-kerala" data-s="places">Kerala &amp; the flood</a><a class="f" href="#tile-onam-2026" data-s="places">Onam</a></div></div>
+    <div class="mc a-t"><div class="bd2"><b>Sep <small>09</small></b><a class="t" href="#tile-municipal-rose-garden" data-s="places">Rose Garden</a></div></div>
+    <div class="mc a-f"><div class="bd2"><b>Oct <small>10</small></b><a class="f" href="#tile-adriana-turns-3" data-s="home">Adriana turns 3</a><a class="t" href="#tile-spina-farms" data-s="places">Pumpkin patch</a><a class="f" href="#tile-halloween-2026" data-s="places">Halloween</a></div></div>
+    <div class="mc a-f"><div class="bd2"><b>Nov <small>11</small></b><a class="f" href="#tile-andrea-turns-7" data-s="home">Andrea turns 7</a><a class="t" href="#tile-children-s-fairyland" data-s="places">Fairyland</a></div></div>
+    <div class="mc a-c" id="m-dec"><div class="bd2"><b>Dec <small>12</small></b><a class="c" href="#nativity">The nativity</a></div></div>
+  </div>
+  <a class="yr rv" id="yr" href="#paint"><span class="yr-th" id="yrth"></span><span class="yr-tx"><small>Jan &rarr; Dec</small><strong>All year round: my paintings</strong><em>Between every trip and every birthday, there was always a canvas.</em></span><span class="yr-go">See the paintings &rarr;</span></a>
+</div></section>
 <section id="work"><div class="w">
-  <span class="ch rv">Chapter 01 &middot; At work</span>
+  <span class="ch rv">Chapter 01 &middot; Feb &ndash; Apr &middot; At work</span>
   <h2 class="rv">Code with a <em>heartbeat</em></h2>
   <p class="lead rv">The support desk I built so no customer message ever gets lost in an email thread.</p>
   <div class="wk">
@@ -209,17 +294,27 @@ footer h2{color:var(--ink)}
     <div class="stat"><b>100%</b><span>of each company's data kept separate</span></div>
   </div>
 </div></section>
-
-<section id="home" class="alt-bg"><div class="w">
-  <span class="ch rv">Chapter 02 &middot; At home</span>
+<section id="places" class="alt-bg"><div class="w">
+  <span class="ch rv">Chapter 02 &middot; Jan &ndash; Nov &middot; Blessed &amp; busy</span>
+  <h2 class="rv">Little hands, big adventures, <em>one blessed year</em></h2>
+  <p class="lead rv">Chasing fun with my girls, enjoying every sunny day, painting and cooking in between, and counting a blessed life one memory at a time.</p>
+  <div class="tiles sq" id="pg"></div>
+</div></section>
+<section id="home"><div class="w">
+  <span class="ch rv">Chapter 03 &middot; Oct &ndash; Nov &middot; At home</span>
   <h2 class="rv">Once upon a bedtime&hellip; <em>and a party</em></h2>
   <p class="lead rv">Theme parties for both my girls, with all their friends: games planned to keep every little guest busy, decorations I designed on my own, a surprise gift of storybooks starring them as the main characters (Adriana and the Little Lost Star and When Andrea Grows Up, which I designed using AI tools), and a long birthday letter full of their cutest memories and the moments that melted my heart.</p>
   <div class="tiles" id="st"></div>
 </div></section>
-
+<section id="paint" class="alt-bg"><div class="w">
+  <span class="ch rv">Chapter 04 &middot; All year round &middot; Quiet hours</span>
+  <h2 class="rv">Brushes, colour &amp; <em>a quiet hour</em></h2>
+  <p class="lead rv">Painting is where I slow down: colour, patience and one brushstroke at a time. Tap any painting to see it full size.</p>
+  <div class="pgal" id="pgal"></div>
+</div></section>
 <section id="nativity">
   <div class="w">
-    <span class="ch">Chapter 03 &middot; December</span>
+    <span class="ch">Chapter 05 &middot; December &middot; The finale</span>
     <h2>Cardboard, clay &amp; a little <em>starlight</em></h2>
     <p class="lead">A multi-tiered nativity built from cardboard, thermocol, paper, clay, stones and a lot of patience. Tap a material to see what it became, then watch the walkthrough and follow the journey from Nazareth to Bethlehem.</p>
     <div class="dio">
@@ -276,24 +371,10 @@ footer h2{color:var(--ink)}
         <g id="stops"></g>
       </svg>
       <p id="stoptxt" aria-live="polite">Tap any dot on the map to see what happened at that stop.</p>
-      <p class="mute" style="font-size:.85rem;font-style:italic">The kings' names and countries come from Christian tradition. The Gospel only says wise men came from the east.</p>
     </div>
     </div>
   </div>
 </section>
-
-<section id="places"><div class="w">
-  <span class="ch rv">Chapter 04 &middot; Blessed &amp; busy</span>
-  <h2 class="rv">Little hands, big adventures, <em>one blessed year</em></h2>
-  <p class="lead rv">Chasing fun with my girls, enjoying every sunny day, painting and cooking in between, and counting a blessed life one memory at a time.</p>
-  <div class="tiles sq" id="pg"></div>
-</div></section>
-<section id="paint" class="alt-bg"><div class="w">
-  <span class="ch rv">Chapter 05 &middot; Quiet hours</span>
-  <h2 class="rv">Brushes, colour &amp; <em>a quiet hour</em></h2>
-  <p class="lead rv">Painting is where I slow down: colour, patience and one brushstroke at a time. Tap any painting to see it full size.</p>
-  <div class="pgal" id="pgal"></div>
-</div></section>
 
 </main>
 
@@ -344,7 +425,7 @@ lb.onclick=function(e){if(e.target===lb)closeLb()};
 document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1)});
-function tile(srcs,o){if(!srcs.length)return null;var b=document.createElement('button');b.type='button';b.className='tile rv'+(o.far?' far':'');
+function tile(srcs,o){if(!srcs.length)return null;var b=document.createElement('button');b.type='button';b.className='tile rv'+(o.far?' far':'');b.id='tile-'+o.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  var i=new Image();i.alt='';i.loading='lazy';i.src=srcs[0];i.onerror=function(){i.remove()};b.appendChild(i);
  var bd=document.createElement('span');bd.className='bd';bd.textContent='\u25a6 '+srcs.length;b.appendChild(bd);
  var t=document.createElement('div');t.className='tx';t.innerHTML='<div class="tg"></div><h3></h3><p></p><span class="more"></span>';
@@ -355,13 +436,13 @@ function slider(el,srcs,t,fit){if(!el)return;if(!srcs.length){el.hidden=true;ret
  srcs.forEach(function(s,i){var im=new Image();im.loading='lazy';im.alt=t+' photo '+(i+1);im.src=s;im.onclick=function(){openLb(srcs,i,t)};tr.appendChild(im)});
  el.appendChild(tr);
  ['l','r'].forEach(function(d){var b=document.createElement('button');b.type='button';b.className='sb '+d;b.textContent=d=='l'?'\u2039':'\u203a';b.setAttribute('aria-label',d=='l'?'Previous photo':'Next photo');b.onclick=function(){tr.scrollBy({left:(d=='l'?-1:1)*tr.clientWidth,behavior:'smooth'})};el.appendChild(b)})}
-var ST=[[/when andrea/,"When Andrea Grows Up","Storybook \u00b7 age 7","Teacher, sportsperson, firefighter, lawyer: she tries every dream on for size."],
- [/little lost star/,"Adriana and the Little Lost Star","Bedtime tale \u00b7 age 3","One wandering star, one brave little girl, and a long way home."],
+var ST=[[/birthdays\/adriana/,"Adriana turns 3","OCT \u00b7 The Elsa party","Frozen-blue magic, a backdrop made for a three-year-old queen."],
+ [/little lost star/,"Adriana and the Little Lost Star","OCT \u00b7 Bedtime tale \u00b7 age 3","One wandering star, one brave little girl, and a long way home."],
+ [/birthdays\/andrea/,"Andrea turns 7","NOV \u00b7 The Flamingo party","Pink, tropical and impossible to miss."],
+ [/when andrea/,"When Andrea Grows Up","NOV \u00b7 Storybook \u00b7 age 7","Teacher, sportsperson, firefighter, lawyer: she tries every dream on for size."],
  [/five uniforms|logo cover/,"Five Uniforms","Written by my father-in-law","I designed the cover pages and every inside illustration with AI."],
- [/competition/,"Designs I entered","Design contests","A jubilee magazine cover for the Syro-Malabar Diocese of Chicago, and a logo for Kerala's Priyadarshini KSRTC bus."],
- [/birthdays\/adriana/,"Adriana turns 3","The Elsa party","Frozen-blue magic, a backdrop made for a three-year-old queen."],
- [/birthdays\/andrea/,"Andrea turns 7","The Flamingo party","Pink, tropical and impossible to miss."]];
-var PL=[[/fairyland/,"Children's Fairyland","Oakland","Storybook sets and little hands everywhere."],[/lego/,"Legoland","Great Mall, Milpitas","Tiny cities built brick by brick."],[/gilroy/,"Gilroy Gardens","Gilroy","Rides tucked between the trees."],[/fioli|filoli/,"Filoli House & Garden","Woodside","A historic house and a garden worth the drive."],[/rose ?garden/,"Municipal Rose Garden","San Jose","Rows of roses in the middle of the city."],[/vegas/,"Las Vegas","Nevada","Lights that never switch off."],[/beach|santa/,"Beach Vibes","Santa Monica","Sand, sea and golden hour."],[/spina/,"Spina Farms","Morgan Hill","Pumpkin patch season."],[/hallow/,"Halloween 2026","At home","Costumes, candy and chaos."],[/onam/,"Onam 2026","Festival time","Flowers, a feast and family."],[/rosicrucian|egypt/,"Rosicrucian Egyptian Museum","San Jose","Mummies, myths and ancient Egypt."],[/kerala|flood|kochi|cochin/,"Kerala","Kochi, via Singapore","When I visited Kerala this year, I went through the flood, and our house was flooded too.",1]];
+ [/competition/,"Designs I entered","Design contests","A jubilee magazine cover for the Syro-Malabar Diocese of Chicago, and a logo for Kerala's Priyadarshini KSRTC bus."]];
+var PL=[[/vegas/,"Las Vegas","JAN \u00b7 Nevada","Lights that never switch off."],[/lego/,"Legoland","FEB \u00b7 Great Mall, Milpitas","Tiny cities built brick by brick."],[/gilroy/,"Gilroy Gardens","MAR \u00b7 Gilroy","Rides tucked between the trees."],[/fioli|filoli/,"Filoli House & Garden","APR \u00b7 Woodside","A historic house and a garden worth the drive."],[/beach|santa/,"Beach Vibes","MAY \u00b7 Santa Monica","Sand, sea and golden hour."],[/rosicrucian|egypt/,"Rosicrucian Egyptian Museum","JUN \u00b7 San Jose","Mummies, myths and ancient Egypt."],[/kerala|flood|kochi|cochin/,"Kerala","JUL\u2013AUG \u00b7 Kochi, via Singapore","When I visited Kerala this year, I went through the flood, and our house was flooded too.",1],[/onam/,"Onam 2026","AUG \u00b7 Festival time","Flowers, a feast and family."],[/rose ?garden/,"Municipal Rose Garden","SEP \u00b7 San Jose","Rows of roses in the middle of the city."],[/spina/,"Spina Farms","OCT \u00b7 Morgan Hill","Pumpkin patch season."],[/hallow/,"Halloween 2026","OCT \u00b7 Spooky season","Costumes, candy and chaos."],[/fairyland/,"Children's Fairyland","NOV \u00b7 Oakland","Storybook sets and little hands everywhere."]];
 (window.PHOTOS?Promise.resolve(window.PHOTOS):fetch('photos.json').then(function(r){return r.json()}).catch(function(){return {}})).then(function(M){
  var keys=Object.keys(M),all=[];
  function pick(re,pl){var o=[];keys.forEach(function(k){var l=k.toLowerCase(),t=pl?(l.indexOf('places/')===0?l.split('/').pop():'~'):l;if(re.test(t))M[k].forEach(function(f){o.push('photos/'+enc(k)+'/'+enc(f))})});return o}
@@ -378,6 +459,13 @@ var PL=[[/fairyland/,"Children's Fairyland","Oakland","Storybook sets and little
  var pg=document.getElementById('pg');PL.forEach(function(p){var t=tile(pick(p[0],1),{title:p[1],tag:p[2],line:p[3],far:p[4]});if(t)pg.appendChild(t)});
  [[/food/,"My Food","From my kitchen","Cooked with love, eaten in minutes."]].forEach(function(p){var t=tile(pick(p[0],0),{title:p[1],tag:p[2],line:p[3]});if(t)pg.appendChild(t)});
  var pa=pick(/paint/),pgd=document.getElementById('pgal');if(!pa.length)document.getElementById('paint').hidden=true;else pa.forEach(function(src,i){var im=new Image();im.loading='lazy';im.alt='Painting '+(i+1);im.src=src;im.className='rv';im.onclick=function(){openLb(pa,i,'My Paintings')};pgd.appendChild(im)});
+ document.querySelectorAll('.mc').forEach(function(m){var a=m.querySelector('a[data-s]'),src=null;
+  if(a){var t=document.getElementById(a.getAttribute('href').slice(1)),im0=t&&t.querySelector('img');if(im0)src=im0.src}else if(m.id==='m-dec'&&nat[0])src=nat[0];
+  if(src){var i=new Image();i.alt='';i.loading='lazy';i.src=src;i.className='th';i.onerror=function(){i.remove()};m.insertBefore(i,m.firstChild)}});
+ document.querySelectorAll('.mc a[data-s]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById(a.getAttribute('href').slice(1));e.preventDefault();
+  if(!t){document.getElementById(a.getAttribute('data-s')).scrollIntoView({behavior:'smooth'});return}
+  t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('in','pulse');setTimeout(function(){t.classList.remove('pulse')},2600)})});
+ var yt=document.getElementById('yrth');pa.slice(0,4).forEach(function(src){var i=new Image();i.alt='';i.loading='lazy';i.src=src;i.onerror=function(){i.remove()};yt.appendChild(i)});if(!pa.length)document.getElementById('yr').hidden=true;
  var rv=document.querySelectorAll('.rv');
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}else rv.forEach(function(e){e.classList.add('in')});
  setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},4000);
